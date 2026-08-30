@@ -31,10 +31,14 @@ export default function ContactPage() {
     setError("");
 
     const { data: user } = await supabase.auth.getUser();
-    if (!user.user) {
-      router.push(`/login?next=/contact/${person.id}`);
-      return;
-    }
+    if (!person) {
+    return;
+}
+
+if (!user.user) {
+    router.push(`/login?next=/contact/${person.id}`);
+    return;
+}
 
     const { error } = await supabase.from("contact_messages").insert({
       sender_id: user.user.id,
